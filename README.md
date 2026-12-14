@@ -1,4 +1,4 @@
-# ⚑ ASHBANNER — tactics of the falling ember
+# ⚑ ASHBANNER — every hit shoves: 6 heroes, 12 abilities, 11 enemy kinds + a two-phase boss, 8 missions, 24 upgrades, 9 terrains, telegraphed intents you spoil by pushing
 
 [![make.fun · best-turn-based-tactics-game-20261213-1600](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 [![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/6czjrpycfp-prog/tactics-game-01/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
@@ -8,7 +8,7 @@
 
 An original turn-based tactics game built for the make.fun bounty
 *best-turn-based-tactics-game-20261213-1600*. Six heroes carry the last
-banner of the Ember Court across six missions — and the whole art of the
+banner of the Ember Court across eight missions — and the whole art of the
 game is **push & position**: almost every strike shoves its target.
 
 ## The one verb, done deep
@@ -35,19 +35,25 @@ game is **push & position**: almost every strike shoves its target.
   Bram the Stone Warden (Bulwark Shove, Shield Wall), Kael the Gale
   Duelist (Gale Kick, Swapstep), Piri the Spark Alchemist (Blast Flask,
   Chain Spark) — with cooldowns, burn/poison/freeze/stun/shield statuses.
-- **7 enemy kinds + a two-phase boss**: Ash Raider, Cinder Crossbow, Slag
+- **11 enemy kinds + a two-phase boss**: Ash Raider, Cinder Crossbow, Slag
   Brute, Ash Hexer (poisons and mends its own), Ember Wolf, Bomb Sapper
   (plants bombs that burst next round), Ash Wraith (freezes and drains),
-  and **THE CINDER KING**, who ignites at half health and summons wraiths.
-- **6 campaign missions** with distinct objectives: rout at Ember Ford,
+  Pike Revenant (telegraphs a two-tile shove), Pyre Cultist (burns and
+  mends), Ash Mortar (long-range bursting shells), Gloom Stalker (poisons
+  the wounded), and **THE CINDER KING**, who ignites at half health and
+  summons wraiths. Eight readable AI states: HUNTING / AIMING / CHARGING /
+  HEXING / PLANTING / STALKING / MENDING / FLEEING.
+- **8 campaign missions** with distinct objectives: rout at Ember Ford,
   seize the Sunken Chapel gate, escort Old Tam across the river, defend
   the banner for 8 turns at the Ember Gate, survive 6 turns of ashfall
-  reinforcements, and slay the King on his throne of cinders.
+  reinforcements, slay the King on his throne of cinders, break the pike
+  line on the causeway, and hold the banner one last night.
 - **Skirmish** (seeded arena) and **Endless waves** modes.
 - **Interleaved initiative** — the turn-order strip is speed-ordered across
   both sides, so wolves and duelists act before brutes.
 - **Progression** — XP and party levels, plus a 1-of-3 upgrade draft after
-  every win (12 party upgrades: Heavy Slam, Gale Boots, Cinder Thorns…).
+  every win (24 party upgrades — 2,024 possible draft offers: Heavy Slam,
+  Gale Boots, Cinder Thorns, Avalanche Slam, Crossfire Drill…).
   Campaign progress persists in `localStorage`.
 - Move-range (blue) and strike-range (red) overlays, path preview, undo
   move, damage forecast, battle log, particles, screen shake, floating

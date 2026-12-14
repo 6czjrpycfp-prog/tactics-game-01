@@ -1,5 +1,5 @@
-// ASHBANNER static data: terrain, the six heroes, seven enemy kinds plus
-// the Cinder King, twelve party upgrades and the six campaign missions.
+// ASHBANNER static data: terrain, the six heroes, eleven enemy kinds plus
+// the Cinder King, twenty-four party upgrades and the eight campaign missions.
 // Everything here is plain data; engine.js gives it behaviour.
 
 export const GRID_W = 12;
@@ -62,6 +62,10 @@ export const ENEMIES = {
   wolf: { name: 'Ember Wolf', hp: 12, atk: 5, move: 6, range: 1, speed: 11, push: 0, color: '#f4845f', glyph: '♞', ai: 'hunt', blurb: 'Fastest thing on the field.' },
   sapper: { name: 'Bomb Sapper', hp: 13, atk: 4, move: 4, range: 2, speed: 8, push: 0, color: '#bc6c25', glyph: '●', ai: 'sapper', blurb: 'Plants a bomb that bursts next round.' },
   wraith: { name: 'Ash Wraith', hp: 15, atk: 6, move: 5, range: 1, speed: 9, push: 0, color: '#adb5bd', glyph: '♟', ai: 'wraith', status: 'freeze', blurb: 'Freezes the wounded; drains to heal.' },
+  lancer: { name: 'Pike Revenant', hp: 15, atk: 7, move: 5, range: 1, speed: 8, push: 2, color: '#e63946', glyph: '♝', ai: 'charge', blurb: 'Telegraphs a two-tile shove. Sidestep or spoil it.' },
+  cultist: { name: 'Pyre Cultist', hp: 13, atk: 5, move: 3, range: 2, speed: 6, push: 0, color: '#f77f00', glyph: '♨', ai: 'hex', status: 'burn', blurb: 'Sets heroes burning, mends its own.' },
+  mortar: { name: 'Ash Mortar', hp: 12, atk: 5, move: 2, range: 3, speed: 4, push: 1, color: '#90a955', glyph: '✹', ai: 'sapper', blurb: 'Plants bursting shells from far off.' },
+  stalker: { name: 'Gloom Stalker', hp: 14, atk: 7, move: 5, range: 1, speed: 10, push: 0, color: '#5a189a', glyph: '♠', ai: 'wraith', status: 'poison', blurb: 'Poisons the wounded; drains to heal.' },
   cinderKing: { name: 'THE CINDER KING', hp: 72, atk: 10, move: 3, range: 2, speed: 5, push: 2, color: '#ff5400', glyph: '♚', ai: 'boss', boss: true, blurb: 'Two phases. At half health the throne burns.' },
 };
 
@@ -79,6 +83,18 @@ export const UPGRADES = [
   { id: 'aegis', name: 'Aegis Charm', icon: '⛨', desc: 'Heroes start each battle with 6 shield.', apply: (p) => { p.startShield += 6; } },
   { id: 'flank', name: 'Pincer Drill', icon: '⇄', desc: 'Flanking deals +2 extra damage.', apply: (p) => { p.flankBonus += 2; } },
   { id: 'banner', name: 'Taller Banner', icon: '⚑', desc: 'Heroes beside an ally deal +1 ATK.', apply: (p) => { p.allyBonus += 1; } },
+  { id: 'hearts2', name: 'Second Hearts', icon: '♥', desc: 'All heroes +8 max HP and heal 8.', apply: (p) => { p.bonusHp += 8; } },
+  { id: 'edges2', name: 'Whetstone Rite', icon: '⚔', desc: 'All heroes +2 ATK.', apply: (p) => { p.bonusAtk += 2; } },
+  { id: 'boots2', name: 'Stormstride', icon: '≋', desc: 'All heroes +1 MOVE, again.', apply: (p) => { p.bonusMove += 1; } },
+  { id: 'slam2', name: 'Avalanche Slam', icon: '✸', desc: 'Collision & hazard shoves deal +5.', apply: (p) => { p.collisionBonus += 5; } },
+  { id: 'thorns2', name: 'Briar of Cinders', icon: '♠', desc: 'Attackers take 3 when they hit a hero.', apply: (p) => { p.thorns += 3; } },
+  { id: 'regen2', name: 'River Mending', icon: '✚', desc: 'Heroes heal 3 at the start of their turn.', apply: (p) => { p.regen += 3; } },
+  { id: 'crit2', name: 'Hawk Eyes', icon: '◎', desc: '+18% critical chance for heroes.', apply: (p) => { p.critBonus += 0.18; } },
+  { id: 'longshot2', name: 'Farshot', icon: '➶', desc: 'Ranged heroes +1 range, again.', apply: (p) => { p.rangeBonus += 1; } },
+  { id: 'swift2', name: 'Quickened Ash', icon: 'ϟ', desc: 'Ability cooldowns are 1 shorter, again.', apply: (p) => { p.cdBonus += 1; } },
+  { id: 'aegis2', name: 'Aegis of the Ford', icon: '⛨', desc: 'Heroes start each battle with 10 shield.', apply: (p) => { p.startShield += 10; } },
+  { id: 'flank2', name: 'Crossfire Drill', icon: '⇄', desc: 'Flanking deals +3 extra damage.', apply: (p) => { p.flankBonus += 3; } },
+  { id: 'banner2', name: 'Banner of the Court', icon: '⚑', desc: 'Heroes beside an ally deal +2 ATK.', apply: (p) => { p.allyBonus += 2; } },
 ];
 
 export function freshParty() {
@@ -90,7 +106,7 @@ export function freshParty() {
   };
 }
 
-// Six hand-built maps. heroes/enemies: [kind, x, y]. objective kinds:
+// Eight hand-built maps. heroes/enemies: [kind, x, y]. objective kinds:
 // rout | seize | escort | defend | survive | boss.
 export const MISSIONS = [
   {
@@ -203,6 +219,43 @@ export const MISSIONS = [
     ],
     heroes: [[2, 4], [3, 3], [3, 5], [4, 4], [2, 2], [2, 6]],
     enemies: [['cinderKing', 8, 4], ['brute', 7, 3], ['wraith', 7, 5], ['hexer', 9, 2], ['crossbow', 10, 6], ['sapper', 9, 7]],
+  },
+  {
+    id: 7, name: 'The Pike Road', place: 'Revenants hold the causeway', objective: 'rout', rounds: 0,
+    story: 'The road home is held by pikes. Shove them off their own causeway.',
+    goalText: 'Rout the pike line',
+    map: [
+      '..F....~~.F.',
+      '.H...F.~~...',
+      '.....E.B..H.',
+      '..F..E.B....',
+      '.R...E.B..F.',
+      '....FE.B....',
+      '..H..E.B..R.',
+      '.F....~~....',
+      '...F..~~..F.',
+    ],
+    heroes: [[1, 4], [2, 3], [1, 6], [2, 5], [3, 4], [1, 2]],
+    enemies: [['lancer', 8, 3], ['lancer', 8, 5], ['cultist', 10, 2], ['mortar', 11, 6], ['stalker', 9, 4], ['raider', 10, 7]],
+  },
+  {
+    id: 8, name: 'The Last Light', place: 'One more night, then home', objective: 'defend', rounds: 8,
+    story: 'Eight rounds under the last light. The banner stands or the road ends.',
+    goalText: 'Defend the banner for 8 rounds',
+    map: [
+      '.F...E...F..',
+      '...H.E.H..F.',
+      '..F..E...H..',
+      '.H...E.F....',
+      '..R.EGE.R...',
+      '....E...F.H.',
+      '..F.E..H....',
+      '.H..E....F..',
+      '..F...E...F.',
+    ],
+    heroes: [[4, 4], [4, 3], [4, 5], [7, 4], [3, 2], [7, 6]],
+    enemies: [['lancer', 9, 4], ['stalker', 10, 2], ['cultist', 10, 6], ['mortar', 11, 4], ['brute', 9, 7], ['wolf', 1, 7], ['raider', 1, 1]],
+    banner: [5, 4],
   },
 ];
 

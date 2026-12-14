@@ -94,7 +94,7 @@ export function createSkirmish({ party = freshParty(), seed = 7, mode = 'skirmis
   scatter('F', 7); scatter('H', 4); scatter('E', 4); scatter('R', 3); scatter('#', 3);
   for (let y = 0; y < GRID_H; y++) if (rng.chance(0.55)) grid[y][6] = '~';
   grid[4][6] = 'B'; grid[1][6] = 'B';
-  const kinds = ['raider', 'crossbow', 'wolf', 'hexer', 'sapper', 'wraith', 'brute'];
+  const kinds = ['raider', 'crossbow', 'wolf', 'hexer', 'sapper', 'wraith', 'brute', 'lancer', 'cultist', 'mortar', 'stalker'];
   const count = mode === 'endless' ? 5 + wave : 7;
   const enemies = [];
   for (let i = 0; i < count; i++) {

@@ -863,7 +863,7 @@ function drawMenu(ctx, view, t) {
     text(ctx, def.title, x, 374, 11.5, DIM, 'center');
   });
   const party = view.party;
-  button(ctx, view, 'campaign', 490, 404, 300, 54, '⚑  Campaign — ' + (party.cleared.length ? party.cleared.length + '/6 missions cleared' : 'begin'), { primary: true, size: 18 });
+  button(ctx, view, 'campaign', 490, 404, 300, 54, '⚑  Campaign — ' + (party.cleared.length ? party.cleared.length + '/8 missions cleared' : 'begin'), { primary: true, size: 18 });
   button(ctx, view, 'skirmish', 490, 470, 146, 46, 'Skirmish', { size: 16 });
   button(ctx, view, 'endless', 644, 470, 146, 46, 'Endless waves', { size: 16 });
   button(ctx, view, 'help', 490, 528, 300, 42, 'How to play', { size: 15 });
@@ -877,11 +877,11 @@ function drawMissions(ctx, view, t) {
   text(ctx, '⚑ THE CAMPAIGN OF THE FALLING EMBER', 44, 44, 27, INK, 'left', '700');
   text(ctx, 'Party Lv ' + party.level + ' · XP ' + party.xp + ' / ' + party.level * 60 + ' · ' + party.upgrades.length + ' upgrades', 1236, 44, 15, GOLD, 'right', '700');
   button(ctx, view, 'menu', 44, 66, 110, 34, '‹ Menu', { size: 14 });
-  // Campaign map: a winding road of six mission nodes.
+  // Campaign map: a winding road of eight mission nodes.
   panel(ctx, 44, 112, 620, 392);
   text(ctx, 'CAMPAIGN MAP', 66, 136, 13, GOLD, 'left', '700');
   const nodes = MISSIONS.map((m, i) => ({
-    m, x: 122 + (i % 3) * 205 + (Math.floor(i / 3) ? 48 : 0), y: 210 + Math.floor(i / 3) * 170,
+    m, x: 122 + (i % 4) * 152 + (Math.floor(i / 4) ? 30 : 0), y: 216 + Math.floor(i / 4) * 168,
   }));
   ctx.strokeStyle = 'rgba(255,209,102,0.5)';
   ctx.lineWidth = 3; ctx.setLineDash([8, 7]);
@@ -983,7 +983,7 @@ function drawResult(ctx, view, t) {
     ['Heroes standing', heroes.length + ' / 6'],
     ['Heroes downed', state.heroesDown],
     ['XP earned', '+' + r.xp + (r.leveled ? '  ·  LEVEL UP! Lv ' + view.party.level : '')],
-    ['Campaign', view.party.cleared.length + ' / 6 missions cleared'],
+    ['Campaign', view.party.cleared.length + ' / 8 missions cleared'],
   ];
   panel(ctx, 560, 212, 470, 216);
   stats.forEach(([label, value], i) => {
@@ -1030,7 +1030,7 @@ function drawHelp(ctx, view) {
     ['Positioning', 'FLANK +2 when an ally stands opposite the foe. HIGH GROUND ▲ +1 damage. Forest cover −2 vs ranged. Ruins ✚ heal neighbours. The forecast panel shows hit %, damage, shove result, counterattack and ☠ lethal before you commit.'],
     ['Abilities', 'Each hero has a shove and a signature: rally, volley, mending rain, shield wall, swapstep, blast flask, chain spark. Keys 1 and 2, or click. Cooldowns tick on that hero\'s own turn.'],
     ['Enemies think', 'HUNTING, AIMING, CHARGING, FLEEING, MENDING, PLANTING bombs, STALKING the wounded — the label over each foe is its real plan. Sappers plant bombs that burst next round; hexers mend their own; the Cinder King ignites at half health.'],
-    ['Campaign', 'Six missions: rout, seize, escort, defend the banner 8 turns, survive the ashfall, slay the King. XP levels the party; after each win draft 1 of 3 upgrades. Skirmish is a seeded arena; Endless throws growing waves.'],
+    ['Campaign', 'Eight missions: rout, seize, escort, defend the banner 8 turns, survive the ashfall, slay the King, break the pike line, hold the last light. XP levels the party; after each win draft 1 of 3 from 24 upgrades. Skirmish is a seeded arena; Endless throws growing waves.'],
     ['Controls', 'Mouse: select / move / strike / abilities. Tab cycle hero · Space wait · E end turn · U undo · Esc cancel · P pause · M mute.'],
   ];
   let y = 132;
