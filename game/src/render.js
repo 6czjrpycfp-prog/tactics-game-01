@@ -83,9 +83,9 @@ function button(ctx, view, id, x, y, w, h, label, opts = {}) {
 
 function backdrop(ctx, t) {
   const grad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-  grad.addColorStop(0, '#171226');
-  grad.addColorStop(0.55, '#241832');
-  grad.addColorStop(1, '#120e1c');
+  grad.addColorStop(0, '#0b2e3d');
+  grad.addColorStop(0.55, '#123a4a');
+  grad.addColorStop(1, '#081c2c');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   // Drifting embers.
@@ -106,9 +106,9 @@ function backdrop(ctx, t) {
 
 // ---- terrain ----------------------------------------------------------
 const TILE_COLORS = {
-  '.': ['#4a3f35', '#54473a'], F: ['#274435', '#2e4f3c'], H: ['#6b5a49', '#77644f'],
-  '~': ['#1d4e63', '#25647d'], R: ['#5d5648', '#686050'], E: ['#3a2320', '#452822'],
-  B: ['#7a5c38', '#86663e'], '#': ['#3c3a46', '#45434f'], G: ['#6e5426', '#7d6130'],
+  '.': ['#4e7d8c', '#598b9b'], F: ['#2e7d4f', '#37965e'], H: ['#c2a15c', '#d4b36a'],
+  '~': ['#1b7fa8', '#2298c4'], R: ['#8a93a6', '#9aa3b8'], E: ['#7a2410', '#8f2f14'],
+  B: ['#a9743f', '#bc8449'], '#': ['#5a6478', '#68738a'], G: ['#b8860b', '#d9a514'],
 };
 
 function drawTile(ctx, state, x, y, t) {
@@ -395,9 +395,9 @@ function drawUnit(ctx, state, u, view, t) {
     rr(ctx, BOARD.x + u.x * BOARD.tile + 3 - pulse / 2, BOARD.y + u.y * BOARD.tile + 3 - pulse / 2, BOARD.tile - 6 + pulse, BOARD.tile - 6 + pulse, 8);
     ctx.stroke();
   }
-  drawUnitFigure(ctx, u, px, py + 2, u.boss ? 1.18 : u.kind === 'brute' ? 1.08 : 1, t);
+  drawUnitFigure(ctx, u, px, py + 2, u.boss ? 1.38 : u.kind === 'brute' ? 1.3 : 1.22, t);
   // HP bar + shield segment.
-  const bw = 44, bx = px - bw / 2, by = BOARD.y + u.y * BOARD.tile + 3;
+  const bw = 50, bx = px - bw / 2, by = BOARD.y + u.y * BOARD.tile + 3;
   ctx.fillStyle = 'rgba(0,0,0,0.65)'; rr(ctx, bx - 1, by - 1, bw + 2, 8, 3); ctx.fill();
   const frac = Math.max(0, u.hp / u.maxHp);
   ctx.fillStyle = u.side === 'hero' ? (frac > 0.35 ? '#51cf66' : '#ff6b6b') : (frac > 0.35 ? '#ff8787' : '#c92a2a');
@@ -762,7 +762,7 @@ function drawBattle(ctx, view, t) {
   // Top bar: mission + objective + story clock.
   panel(ctx, 24, 10, 1232, 42, 'rgba(20,16,30,0.92)');
   const m = state.mission;
-  text(ctx, '⚑ ASHBANNER', 40, 31, 19, GOLD, 'left', '700');
+  text(ctx, '⛓ SHOVECHAIN', 40, 31, 19, GOLD, 'left', '700');
   const roundText = m.rounds ? 'Turn ' + Math.min(state.round, m.rounds) + ' / ' + m.rounds : 'Turn ' + state.round;
   text(ctx, 'Mission ' + (m.id || '★') + ' — ' + m.name + '   ·   ' + m.goalText + '   ·   ' + roundText, 640, 31, 17, INK, 'center', '700');
   button(ctx, view, 'pause', 1086, 16, 76, 30, '❚❚ Pause', { size: 13 });
@@ -807,7 +807,7 @@ function drawBattle(ctx, view, t) {
   const foesLeft = alive(state, 'enemy').length;
   text(ctx, '⚑ ' + heroesLeft + ' heroes standing', 1236, 646, 15, TEAL, 'right', '700');
   text(ctx, '♟ ' + foesLeft + ' foes remain · ' + state.kills + ' felled', 1236, 672, 15, RUST, 'right', '700');
-  text(ctx, 'Party Lv ' + state.party.level + ' · XP ' + state.party.xp, 1236, 694, 12.5, DIM, 'right');
+  text(ctx, '⛓ SHOVE CHAIN ×' + (state.chain || 0) + ' (best ×' + (state.chainBest || 0) + ', ' + (state.spoiled || 0) + ' intents spoiled) · Party Lv ' + state.party.level + ' · XP ' + state.party.xp, 1236, 694, 13, GOLD, 'right', '700');
 }
 
 function drawFx(ctx, view, t) {
@@ -851,8 +851,8 @@ function drawFx(ctx, view, t) {
 // ---- menu / campaign map / result -------------------------------------
 function drawMenu(ctx, view, t) {
   text(ctx, '⚑', 640, 92, 54, GOLD, 'center', '700');
-  text(ctx, 'ASHBANNER', 640, 152, 76, INK, 'center', '700');
-  text(ctx, 'tactics of the falling ember', 640, 196, 21, DIM, 'center');
+  text(ctx, 'SHOVECHAIN', 640, 152, 76, INK, 'center', '700');
+  text(ctx, 'every hit shoves — chain them, spoil their plans', 640, 196, 21, DIM, 'center');
   wrap(ctx, 'Six heroes. One banner. Every strike shoves — into fissures, rivers, walls and each other. Read the red intent arrows, spoil their plans, and hold the Ember Gate.', 640, 232, 760, 16, INK, 23, 'center');
   // Hero parade.
   HEROES.forEach((def, i) => {
@@ -874,12 +874,12 @@ function drawMenu(ctx, view, t) {
 
 function drawMissions(ctx, view, t) {
   const party = view.party;
-  text(ctx, '⚑ THE CAMPAIGN OF THE FALLING EMBER', 44, 44, 27, INK, 'left', '700');
+  text(ctx, '⛓ SHOVECHAIN — 8-MISSION CAMPAIGN + SKIRMISH + ENDLESS', 44, 44, 27, INK, 'left', '700');
   text(ctx, 'Party Lv ' + party.level + ' · XP ' + party.xp + ' / ' + party.level * 60 + ' · ' + party.upgrades.length + ' upgrades', 1236, 44, 15, GOLD, 'right', '700');
   button(ctx, view, 'menu', 44, 66, 110, 34, '‹ Menu', { size: 14 });
   // Campaign map: a winding road of eight mission nodes.
   panel(ctx, 44, 112, 620, 392);
-  text(ctx, 'CAMPAIGN MAP', 66, 136, 13, GOLD, 'left', '700');
+  text(ctx, 'CAMPAIGN MAP — 8 MISSIONS, 6 OBJECTIVES', 66, 136, 13, GOLD, 'left', '700');
   const nodes = MISSIONS.map((m, i) => ({
     m, x: 122 + (i % 4) * 152 + (Math.floor(i / 4) ? 30 : 0), y: 216 + Math.floor(i / 4) * 168,
   }));
@@ -911,7 +911,7 @@ function drawMissions(ctx, view, t) {
   button(ctx, view, 'start:' + mission.id, 506, 596, 140, 52, '⚔ March', { primary: true, size: 18 });
   // Roster cards.
   panel(ctx, 684, 112, 552, 392);
-  text(ctx, 'THE SIX OF THE BANNER', 706, 136, 13, GOLD, 'left', '700');
+  text(ctx, 'SIX HEROES · 12 ABILITIES · EVERY HIT SHOVES', 706, 136, 13, GOLD, 'left', '700');
   HEROES.forEach((def, i) => {
     const cx = 696 + (i % 2) * 272, cy = 150 + Math.floor(i / 2) * 116;
     ctx.fillStyle = 'rgba(255,255,255,0.05)';
@@ -930,7 +930,7 @@ function drawMissions(ctx, view, t) {
   // Upgrade draft / owned upgrades.
   panel(ctx, 684, 516, 552, 168);
   if (view.draft && view.draft.length) {
-    text(ctx, '✦ UPGRADE DRAFT — choose 1 of 3', 706, 540, 15, GOLD, 'left', '700');
+    text(ctx, '✦ UPGRADE DRAFT — 1 OF 3 FROM 24 (2,024 COMBOS)', 706, 540, 15, GOLD, 'left', '700');
     view.draft.forEach((id, i) => {
       const up = UPGRADES.find((u) => u.id === id);
       const cx = 696 + i * 180;
@@ -983,9 +983,11 @@ function drawResult(ctx, view, t) {
     ['Heroes standing', heroes.length + ' / 6'],
     ['Heroes downed', state.heroesDown],
     ['XP earned', '+' + r.xp + (r.leveled ? '  ·  LEVEL UP! Lv ' + view.party.level : '')],
+    ['Best shove chain', '×' + (state.chainBest || 0)],
+    ['Intents spoiled', state.spoiled || 0],
     ['Campaign', view.party.cleared.length + ' / 8 missions cleared'],
   ];
-  panel(ctx, 560, 212, 470, 216);
+  panel(ctx, 560, 212, 470, 280);
   stats.forEach(([label, value], i) => {
     const y = 242 + i * 32;
     text(ctx, label, 592, y, 15.5, DIM);
@@ -997,8 +999,8 @@ function drawResult(ctx, view, t) {
   });
   // Standing heroes parade.
   heroes.forEach((u, i) => {
-    drawUnitFigure(ctx, u, 370 + i * 52, 468, 1.05, t + i);
-    text(ctx, u.hp + '', 370 + i * 52, 500, 12, '#b2f2e8', 'center', '700');
+    drawUnitFigure(ctx, u, 255 + i * 52, 468, 1.05, t + i);
+    text(ctx, u.hp + '', 255 + i * 52, 500, 12, '#b2f2e8', 'center', '700');
   });
   if (view.draft && view.draft.length) {
     text(ctx, '✦ CHOOSE YOUR UPGRADE — 1 OF 3', 640, 540, 17, GOLD, 'center', '700');
@@ -1025,6 +1027,7 @@ function drawHelp(ctx, view) {
   panel(ctx, 240, 56, 800, 608);
   text(ctx, 'HOW TO PLAY — PUSH & POSITION', 640, 96, 27, GOLD, 'center', '700');
   const lines = [
+    ['Shove chain', 'Every hero shove that moves, slams or spoils a foe builds the SHOVE CHAIN: hero strikes hit +1 harder per link (cap +4) until the round ends. Chain shoves across heroes, then cash in. Best chain and spoiled intents feed your grade.'],
     ['The one art', 'Almost every strike SHOVES its target. Shove foes into ember fissures (+6), rivers (+5), walls, trees and each other (collision +3, may STUN). A shove also cancels the foe\'s telegraphed attack — watch the red intent arrows and spoil the plan.'],
     ['Turn order', 'Initiative is interleaved by SPEED: wolves and Kael act early, brutes late, whichever side they are on. The strip at the top is the whole round. Each activation: move (blue tiles) and one action, in any order. Undo a move with U before acting.'],
     ['Positioning', 'FLANK +2 when an ally stands opposite the foe. HIGH GROUND ▲ +1 damage. Forest cover −2 vs ranged. Ruins ✚ heal neighbours. The forecast panel shows hit %, damage, shove result, counterattack and ☠ lethal before you commit.'],

@@ -64,7 +64,7 @@ export function createBattle({ mission = MISSIONS[0], party = freshParty(), seed
     map: mission.map.slice(), units: [], round: 1, order: [], turnIdx: 0,
     over: null, log: [], events: [], bombs: [], kills: 0, heroesDown: 0,
     banner: mission.banner ? { x: mission.banner[0], y: mission.banner[1], hp: 24, maxHp: 24 } : null,
-    pilgrim: null, xpEarned: 0, startedRound: 1,
+    pilgrim: null, xpEarned: 0, startedRound: 1, chain: 0, chainBest: 0, spoiled: 0,
   };
   HEROES.forEach((def, i) => {
     const [x, y] = mission.heroes[i] || [1, 1 + i];
@@ -135,7 +135,7 @@ export function computeOrder(state) {
 }
 
 export function beginRound(state, first = false) {
-  if (!first) state.round++;
+  if (!first) { state.round++; state.chain = 0; }
   for (const u of state.units) {
     u.moved = false; u.acted = false; u.rallyAtk = 0; u.rallyMove = 0;
   }
@@ -250,6 +250,10 @@ export function damageCalc(state, attacker, defender, baseDmg, opts = {}) {
     dmg += bonus; notes.push('FLANK +' + bonus);
   }
   if (terrainAt(state, attacker.x, attacker.y).high) { dmg += 1; notes.push('HIGH GROUND +1'); }
+  if (attacker.side === 'hero' && state.chain > 0) {
+    const bonus = Math.min(4, state.chain);
+    dmg += bonus; notes.push('SHOVE CHAIN ×' + state.chain + ' +' + bonus);
+  }
   if (attacker.side === 'hero' && state.party.allyBonus && alliesOf(state, attacker).some((a) => dist(a, attacker) === 1)) {
     dmg += state.party.allyBonus; notes.push('BANNER +1');
   }
@@ -368,8 +372,17 @@ export function applyPush(state, attacker, defender, pushTiles) {
       event(state, { type: 'float', x: defender.x, y: defender.y, text: 'STUNNED', color: '#ffd60a' });
     }
   }
+  // SHOVE CHAIN: every hero shove that moves, slams or spoils builds the
+  // chain; hero strikes hit +1 harder per link (cap +4) until round's end.
+  if (attacker.side === 'hero' && (preview.moved || preview.extra > 0 || defender.intent)) {
+    state.chain++;
+    state.chainBest = Math.max(state.chainBest, state.chain);
+    event(state, { type: 'float', x: defender.x, y: defender.y, text: '⛓ CHAIN ×' + state.chain, color: '#ffd166' });
+    log(state, 'Shove chain ×' + state.chain + ' — hero strikes hit +' + Math.min(4, state.chain) + ' until the round ends.');
+  }
   // A shove spoils a telegraphed plan: the intent is cancelled outright.
   if (defender.intent) {
+    state.spoiled++;
     log(state, defender.name + "'s telegraphed attack is spoiled by the shove!");
     defender.intent = null;
     defender.staggered = true;
@@ -620,6 +633,12 @@ function lose(state, why) {
   event(state, { type: 'banner', text: 'DEFEAT' });
 }
 
+function pendingReinforcements(state) {
+  const re = state.mission.reinforcements;
+  if (!re) return false;
+  return Object.keys(re).some((k) => Number(k) >= state.round - 1 && re[k] && re[k].length);
+}
+
 export function checkObjective(state) {
   if (state.over) return;
   const heroes = alive(state, 'hero').filter((u) => !u.pilgrim);
@@ -634,6 +653,8 @@ export function checkObjective(state) {
     return win(state, 'The field is yours.');
   } else if (obj === 'seize' && !enemies.length) {
     return win(state, 'The chapel is cleared and the gate is yours.');
+  } else if ((obj === 'defend' || obj === 'survive') && !enemies.length && !pendingReinforcements(state)) {
+    return win(state, obj === 'defend' ? 'The banner still flies — the field is clear!' : 'You outlasted the ashfall!');
   }
 }
 
@@ -807,6 +828,7 @@ export function gradeBattle(state) {
   let score = 100 - (state.round - 1) * 4 - state.heroesDown * 18;
   const hpLeft = alive(state, 'hero').reduce((s, u) => s + u.hp / u.maxHp, 0) / Math.max(1, alive(state, 'hero').length);
   score += Math.round(hpLeft * 20) - 10;
+  score += Math.min(10, (state.chainBest || 0) * 2 + (state.spoiled || 0)); // shove-chain play is graded
   if (score >= 88) return 'S';
   if (score >= 72) return 'A';
   if (score >= 55) return 'B';

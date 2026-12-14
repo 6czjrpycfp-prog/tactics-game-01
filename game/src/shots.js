@@ -40,6 +40,7 @@ function stageCover(view) {
   const state = createBattle({ mission: MISSIONS[3], party, seed: 4404 });
   state.round = 5;
   state.banner.hp = 17;
+  state.chain = 3; state.chainBest = 4; state.spoiled = 5;
   state.kills = 4;
   // The busiest moment of Hold the Ember Gate: Mira about to shove the
   // Slag Brute west into the fissure ring around the banner.
@@ -79,7 +80,7 @@ function stageCover(view) {
   view.selectedId = mira.id;
   view.hover = { x: brute.x, y: brute.y };
   view.forecast = forecast(state, mira, brute);
-  view.message = 'Mira to act: shove the Slag Brute into the fissure — collision + hazard is lethal, and any shove spoils a telegraphed attack.';
+  view.message = 'SHOVE CHAIN ×3: Mira shoves the Slag Brute into the fissure — lethal, spoils its plan, and every chained shove makes hero strikes hit harder.';
   floater(view, 9, 2, 'CRIT −11', '#ffe66d', true);
   floater(view, 8, 6, '⛨+7', '#a5d8ff');
   floater(view, 3, 4, '☠ POISON', '#80b918');
@@ -102,6 +103,7 @@ function stageAbility(view) {
   const state = createBattle({ mission: MISSIONS[5], party, seed: 6606 });
   state.round = 4;
   state.kills = 3;
+  state.chain = 2; state.chainBest = 5; state.spoiled = 7;
   const piri = place(state, 'Piri', 6, 4, 16);
   place(state, 'Mira', 4, 4, 24);
   place(state, 'Fen', 3, 2, 17);
@@ -153,6 +155,7 @@ function stageResult(view) {
   state.round = 8;
   state.kills = 8;
   state.heroesDown = 0;
+  state.chainBest = 6; state.spoiled = 9;
   state.over = { result: 'win', why: 'The banner still flies!' };
   state.units.filter((u) => u.side === 'hero').forEach((u, i) => { u.hp = Math.max(6, u.maxHp - i * 3); });
   drainEvents(state);

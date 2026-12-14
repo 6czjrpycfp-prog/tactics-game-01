@@ -1,4 +1,4 @@
-# ⚑ ASHBANNER — every hit shoves: 6 heroes, 12 abilities, 11 enemy kinds + a two-phase boss, 8 missions, 24 upgrades, 9 terrains, telegraphed intents you spoil by pushing
+# ⛓ SHOVECHAIN — every hit shoves: chain shoves to spoil telegraphed intents and slam foes into fissures: 6 heroes, 12 abilities, 11 foes + 2-phase boss, 8 missions, 24 upgrades, 9 terrains
 
 [![make.fun · best-turn-based-tactics-game-20261213-1600](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 [![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/6czjrpycfp-prog/tactics-game-01/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
@@ -7,15 +7,20 @@
 **Play it:** https://6czjrpycfp-prog.github.io/tactics-game-01/game/
 
 An original turn-based tactics game built for the make.fun bounty
-*best-turn-based-tactics-game-20261213-1600*. Six heroes carry the last
-banner of the Ember Court across eight missions — and the whole art of the
-game is **push & position**: almost every strike shoves its target.
+*best-turn-based-tactics-game-20261213-1600*. Six heroes carry the last banner across eight missions — and the whole art
+of the game is the **shove chain**: almost every strike shoves its target,
+and every shove that moves, slams or spoils a foe builds the chain, making
+every later hero strike that round hit +1 harder per link (cap +4).
 
 ## The one verb, done deep
 
 - **Shove physics** — push foes into ember fissures (+6), cold rivers (+5),
   basalt walls, trees and each other (collision +3, may **STUN**). Blast
   flasks shove survivors outward; tide and gale shove two tiles.
+- **Shove chain** — chain shoves across heroes in one round: each link
+  adds +1 damage to hero strikes (cap +4), shown in the forecast as
+  SHOVE CHAIN ×N, tracked in the HUD, and graded at mission's end with
+  your best chain and spoiled-intent count.
 - **Spoil the plan** — every enemy telegraphs its intent with a red arrow
   and a state label (HUNTING / AIMING / CHARGING / FLEEING / MENDING /
   PLANTING / STALKING / GUARDING). Any shove **cancels** that telegraphed
